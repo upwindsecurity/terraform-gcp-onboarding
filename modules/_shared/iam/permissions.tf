@@ -30,6 +30,7 @@ variable "deployment_permissions" {
     "compute.subnetworks.create",
     "compute.subnetworks.get",
     "compute.subnetworks.use",
+    "compute.subnetworks.update", # Lets a subnet change apply in place instead of being recreated
     "compute.subnetworks.delete",
     "compute.routers.create",
     "compute.routers.get",
@@ -59,7 +60,9 @@ variable "deployment_permissions" {
     # Required for Terraform to check operation status
     "compute.regionOperations.get",
     # Required basic service usage
-    "serviceusage.services.use"
+    "serviceusage.services.use",
+    # Read the effective constraints/run.allowedVPCEgress policy before deploying the Cloud Run jobs
+    "orgpolicy.policy.get"
   ]
 }
 
