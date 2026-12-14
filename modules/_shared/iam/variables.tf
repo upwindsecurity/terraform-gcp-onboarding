@@ -211,6 +211,17 @@ variable "workload_identity_trusted_account" {
   }
 }
 
+variable "workload_identity_trusted_partition" {
+  type        = string
+  description = "The AWS partition of the trusted account for Workload Identity Federation: aws for commercial regions, aws-us-gov for GovCloud."
+  default     = "aws"
+
+  validation {
+    condition     = contains(["aws", "aws-us-gov"], var.workload_identity_trusted_partition)
+    error_message = "The workload identity trusted partition must be aws or aws-us-gov."
+  }
+}
+
 variable "labels" {
   description = "A map of labels to apply to all resources"
   type        = map(string)
