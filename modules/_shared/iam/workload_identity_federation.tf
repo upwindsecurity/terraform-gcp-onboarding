@@ -43,8 +43,7 @@ resource "google_iam_workload_identity_pool_provider" "aws" {
   }
 
   # Requires the caller to assume the 'upwind-gcp' role in the trusted account
-  # Session name must equal this org's ID
-  attribute_condition = "assertion.account == '${var.workload_identity_trusted_account}' && assertion.arn == 'arn:aws:sts::${var.workload_identity_trusted_account}:assumed-role/upwind-gcp/${var.upwind_organization_id}'"
+  attribute_condition = "assertion.account == '${var.workload_identity_trusted_account}' && assertion.arn == 'arn:${var.workload_identity_trusted_partition}:sts::${var.workload_identity_trusted_account}:assumed-role/upwind-gcp/${var.upwind_organization_id}'"
 
   aws {
     account_id = var.workload_identity_trusted_account

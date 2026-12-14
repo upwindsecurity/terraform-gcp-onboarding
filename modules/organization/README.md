@@ -182,6 +182,7 @@ whose ID already exists fails.
 | <a name="input_workload_identity_pool_project"></a> [workload\_identity\_pool\_project](#input\_workload\_identity\_pool\_project) | The project where the workload identity pool is created. Defaults to the orchestrator project if not specified. | `string` | `""` | no |
 | <a name="input_workload_identity_saas_subject"></a> [workload\_identity\_saas\_subject](#input\_workload\_identity\_saas\_subject) | The numeric unique ID of the Upwind-hosted CloudScanner service account, provided by Upwind. Required when is\_saas is true. | `string` | `""` | no |
 | <a name="input_workload_identity_trusted_account"></a> [workload\_identity\_trusted\_account](#input\_workload\_identity\_trusted\_account) | The account ID of the trusted account for Workload Identity Federation. | `string` | n/a | yes |
+| <a name="input_workload_identity_trusted_partition"></a> [workload\_identity\_trusted\_partition](#input\_workload\_identity\_trusted\_partition) | The AWS partition of the trusted account for Workload Identity Federation: aws for commercial regions, aws-us-gov for GovCloud. | `string` | `"aws"` | no |
 
 ## Outputs
 
