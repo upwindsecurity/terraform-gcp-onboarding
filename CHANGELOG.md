@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [4.4.5](https://github.com/upwindsecurity/terraform-gcp-onboarding/compare/v4.4.4...v4.4.5) (2026-12-14)
+
+### Bug Fixes
+
+* **UP-16579:** match the trusted account's AWS partition in the WIF condition ([#83](https://github.com/upwindsecurity/terraform-gcp-onboarding/issues/83)) ([b6e0fbd](https://github.com/upwindsecurity/terraform-gcp-onboarding/commit/b6e0fbdfc79b226be5a62d37d5ea2a076804a0e5))
+
 ## [4.4.0](https://github.com/upwindsecurity/terraform-gcp-onboarding/compare/v4.3.1...v4.4.0) (2026-11-13)
 
 ### Features
