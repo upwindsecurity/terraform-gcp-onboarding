@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [4.4.4](https://github.com/upwindsecurity/terraform-gcp-onboarding/compare/v4.4.3...v4.4.4) (2026-12-07)
+
+### Bug Fixes
+
+* **UP-16715:** grant the management account orgpolicy.policy.get and compute.subnetworks.update ([#81](https://github.com/upwindsecurity/terraform-gcp-onboarding/issues/81)) ([978bf17](https://github.com/upwindsecurity/terraform-gcp-onboarding/commit/978bf170a6f0fb07c90a5ac9154a608c9dd2d80f))
+
 ## [4.4.0](https://github.com/upwindsecurity/terraform-gcp-onboarding/compare/v4.3.1...v4.4.0) (2026-11-13)
 
 ### Features
