@@ -189,6 +189,16 @@ variable "workload_identity_saas_subject" {
   }
 }
 
+variable "onboarding_module" {
+  description = "The onboarding submodule calling this one. Not used for any resource creation - only recorded in the upwind-configuration secret, so Upwind can tell how the organization was onboarded."
+  type        = string
+
+  validation {
+    condition     = contains(["organization", "folder", "multiproject"], var.onboarding_module)
+    error_message = "onboarding_module must be one of organization, folder or multiproject."
+  }
+}
+
 variable "enable_dspm_scanning" {
   description = "Enable DSPM scanning by cloud scanners. Not used for any resource creation in this module - only recorded in the upwind-configuration secret for discovery."
   type        = bool

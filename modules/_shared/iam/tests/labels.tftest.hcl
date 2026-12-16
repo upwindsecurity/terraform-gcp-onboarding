@@ -1,6 +1,7 @@
 mock_provider "google" {}
 
 variables {
+  onboarding_module                   = "organization"
   upwind_organization_id              = "org_knNDkklPjw0zavca"
   upwind_client_id                    = "client"
   upwind_client_secret                = "secret"

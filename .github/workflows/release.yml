@@ -89,26 +89,9 @@ jobs:
         extra_plugins: |
           @semantic-release/changelog@6.0.3
           conventional-changelog-conventionalcommits@9.0.0
+          @semantic-release/exec@6.0.3
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Create Pull Request with Changelog
-      if: success() && steps.semantic-release.outputs.new_release_published == 'true'
-      uses: peter-evans/create-pull-request@v7
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-        commit-message: "chore(release): v${{ steps.semantic-release.outputs.new_release_version }} [skip ci]"
-        title: "chore(release): v${{ steps.semantic-release.outputs.new_release_version }}"
-        body: |
-          This PR contains the release changes for v${{ steps.semantic-release.outputs.new_release_version }}, including:
-          - Updated CHANGELOG.md
-          - Release tag: v${{ steps.semantic-release.outputs.new_release_version }}
-
-          This PR was automatically created by the release workflow.
-        branch: release-${{ steps.semantic-release.outputs.new_release_version }}
-        labels: |
-          kind/release
-          lifecycle/automated
 
     - name: Build Terraform Modules
       if: steps.manual-release.outputs.created == 'true' || steps.semantic-release.outputs.new_release_published == 'true'
