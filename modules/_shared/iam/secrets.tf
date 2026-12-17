@@ -260,6 +260,9 @@ locals {
 
     workload_identity_pool_project  = var.workload_identity_pool_project == "" ? local.project : var.workload_identity_pool_project
     workload_identity_provider_name = google_iam_workload_identity_pool_provider.aws.name
+
+    onboarding_version = local.upwind_version
+    onboarding_module  = var.onboarding_module
   }
 
   # secret_data_wo is a write-only attribute, so Terraform never diffs it - without an explicit

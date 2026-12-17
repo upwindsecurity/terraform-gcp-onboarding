@@ -1,6 +1,8 @@
 module "iam" {
   source = "../_shared/iam"
 
+  onboarding_module = "folder"
+
   upwind_organization_id       = var.upwind_organization_id
   upwind_orchestrator_project  = var.upwind_orchestrator_project
   upwind_client_id             = var.upwind_client_id
