@@ -147,7 +147,6 @@
       "@semantic-release/git",
       {
         "assets": [
-          "CHANGELOG.md",
           "modules/**/*.tf"
         ],
         "message": "chore(release): ${nextRelease.version} [skip ci]"
